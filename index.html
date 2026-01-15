@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Nicole 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #fcf9f9;
+  color: #333;
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* HEADER / NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+  background: #b606a4;
+}
+
+nav button {
+  background: #f8c7f4;
+  border: 1px solid #fff;
+  color: #600000;
+  padding: 12px 24px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+nav button.active,
+nav button:hover {
+  background: #fff;
+  color: #600000;
+}
+
+/* SECTIONS */
+section {
+  display: none;
+  padding: 80px 20px;
+  animation: fade 0.8s ease;
+}
+
+section.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEART BACKGROUND */
+.heart-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  color: #9e0310;
+  font-size: 60px;
+  animation: float 7s infinite ease-in;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+
+/* MEMORIES */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+.memories-grid img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* GALLERY */
+.carousel-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+video {
+  width: 250px;
+  border-radius: 12px;
+}
+
+/* REASONS */
+.reasons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.reason-box {
+  background: #f8c7f4;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-size: 14px;
+  color: #600000;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reason-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer {
+  padding: 40px;
+  color: #777;
+  font-size: 22px;
+}
+
+/* HOME SECTION FONTS */
+#home h1 {
+  font-size: 50px;
+}
+
+#home p {
+  font-size: 22px;
+}
+
+#home blockquote {
+  font-size: 20px;
+}
+
+/* VIDEO CAROUSEL */
+.video-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+/* Center the video */
+.carousel-inner {
+  width: 70%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Video */
+.carousel-inner iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  display: none;
+}
+
+/* Buttons – REMOVED FROM FLOW */
+.video-carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e07abf;
+  border: none;
+  color: white;
+  font-size: 26px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* Left & Right */
+.video-carousel .prev {
+  left: -70px;
+}
+
+.video-carousel .next {
+  right: -70px;
+}
+
+.video-carousel button:hover {
+  background: #c2185b;
+}
+
+</style>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+window.onload = () => {
+  document.querySelector("nav button").click();
+};
+</script>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="heart-bg">
+  <span class="heart" style="left:10%">♥</span>
+  <span class="heart" style="left:30%">♥</span>
+  <span class="heart" style="left:50%">♥</span>
+  <span class="heart" style="left:70%">♥</span>
+  <span class="heart" style="left:90%">♥</span>
+</div>
+
+<!-- HEADER -->
+<nav>
+  <button onclick="showSection('home', this)">Home</button>
+  <button onclick="showSection('memories', this)">Memories</button>
+  <button onclick="showSection('gallery', this)">Gallery</button>
+  <button onclick="showSection('message', this)">Message</button>
+<button onclick="showSection('reasons', this)">Reasons</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1>Welcome, Nicole 💖</h1>
+  <p>This website is for our memories in every month we spent together.</p>
+
+  <blockquote style="margin-top:100px; font-style:italic; color:#c2185b;">
+    “Being deeply loved by someone gives you strength, while loving someone deeply gives you courage.” 💖
+  </blockquote>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h1>Our Memories 🩷</h1>
+  <div class="memories-grid">
+    <img src="withmynicole1.jpg">
+    <img src="withmynicole2.jpg">
+    <img src="withmynicole3.jpg">
+    <img src="withmynicole4.jpg"> 
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h1>Gallery 🌷</h1>
+<div class="video-carousel">
+  <button class="prev" onclick="prevVideo()">❮</button>
+
+  <div class="carousel-inner">
+    <iframe src="https://drive.google.com/file/d/1peKTBQj6iIiqIadvuL8O5QDtH83DsZdY/preview" allowfullscreen></iframe>
+    <iframe src="https://drive.google.com/file/d/11CEJGGGGyhDjybKie1__VPEv68jGdGvy/preview" allowfullscreen></iframe>
+    <iframe src="https://drive.google.com/file/d/18cg4Yd1nr_v79dbuO2K5W3eS5ezLdysW/preview" allowfullscreen></iframe>
+    <iframe src="https://drive.google.com/file/d/1DzBhK-S_VY5DRpgwkO5v_yxOPaLXJXI-/preview" allowfullscreen></iframe>
+  </div>
+
+  <button class="next" onclick="nextVideo()">❯</button>
+</div>
+
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <h1>Message 💌</h1>
+  <p style="max-width:700px; margin:40px auto; line-height:1.8;">
+Hello love, ginawa ko ‘tong website na ‘to para malaman mo kung gaano ako ka-saya nung nakasama kita. Isang taon at ilang buwan kitang pinapangarap at sinasabi ko sa sarili ko na sana manalo at magkaroon ako ng chance sa’yo. Ngayong nandito na tayong dalawa na magkasama gusto kong magpa-salamat dahil tinupad lahat ng kahilingan ko, at gusto ko ring magpa-salamat dahil walang takot mo ‘kong pinakilala sa magulang at sa kapatid mo. Alam kong ayaw mong may nag p-promise sa’yo na kahit sinong tao pero sasabihin ko ‘to bilang lalaki na pinili mo, na aalagaan at p-protektahan kita kahit anong mangyari, mamahalin at itatratong prinsesa palagi. Nangako ako sa bestfriend mo kay Johanna na aalagaan kita katumbas at higit pa sa ginagawa nila sa’yo, i’ll stay with you through our ups and downs hinding - hindi kita papabayaan at handa ako sa kung ano mang mga pagsubok ang dumating saatin. Araw - araw kong pipiliin na lampasan lahat ‘yon basta’t ikaw ang nasa tabi ko, kayo ng mga kaibigan natin. Mahal na mahal kita at mamahalin kita araw - araw,  My Love,  My Baby, My Nicole.
+  </p>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+  <h1>100 Reasons Why I Love You 💖</h1>
+  <div class="reasons-container">
+    <!-- Example boxes -->
+    <div class="reason-box">Reason 1: You make time for me</div>
+    <div class="reason-box">Reason 2: You make ordinary days feel special</div>
+    <div class="reason-box">Reason 3: You always listen to me</div>
+    <div class="reason-box">Reason 4: You understand me even when I can’t explain</div>
+    <div class="reason-box">Reason 5: You accept me as I am</div>
+    <div class="reason-box">Reason 6: You believe in me when I doubt myself</div>
+    <div class="reason-box">Reason 7: You’re patient with me</div>
+    <div class="reason-box">Reason 8: You support my dreams</div>
+    <div class="reason-box">Reason 9: You make me feel safe</div>
+    <div class="reason-box">Reason 10: You make me feel seen</div>
+    <div class="reason-box">Reason 11: You’re kind to everyone</div>
+    <div class="reason-box">Reason 12: You respect my feelings</div>
+    <div class="reason-box">Reason 13: You inspire me to be better</div>
+    <div class="reason-box">Reason 14: You make me laugh genuinely</div>
+    <div class="reason-box">Reason 15: You comfort me when I’m down</div>
+    <div class="reason-box">Reason 16: You celebrate my small wins</div>
+    <div class="reason-box">Reason 17: You stay with me during hard times</div>
+    <div class="reason-box">Reason 18: You’re honest with me</div>
+    <div class="reason-box">Reason 19: You trust me</div>
+    <div class="reason-box">Reason 20: You choose me</div>
+    <div class="reason-box">Reason 21: You make love feel easy</div>
+    <div class="reason-box">Reason 22: You know how to calm me</div>
+    <div class="reason-box">Reason 23: You challenge me in a good way</div>
+    <div class="reason-box">Reason 24: You’re thoughtful</div>
+    <div class="reason-box">Reason 25: You remember the little things about me</div>
+    <div class="reason-box">Reason 26: You make me feel important</div>
+    <div class="reason-box">Reason 27: You’re strong even when you’re tired</div>
+    <div class="reason-box">Reason 28: You’re gentle with my heart</div>
+    <div class="reason-box">Reason 29: You motivate me</div>
+    <div class="reason-box">Reason 30: You make me feel at home</div>
+    <div class="reason-box">Reason 31: You’re not perfect, but you’re perfect for me</div>
+    <div class="reason-box">Reason 32: You accept my past</div>
+    <div class="reason-box">Reason 33: You believe in our future</div>
+    <div class="reason-box">Reason 34: You always try for us</div>
+    <div class="reason-box">Reason 35: You understand my silence</div>
+    <div class="reason-box">Reason 36: You’re loyal to me</div>
+    <div class="reason-box">Reason 37: You’re genuine</div>
+    <div class="reason-box">Reason 38: You’re emotionally mature</div>
+    <div class="reason-box">Reason 39: You make me feel secure</div>
+    <div class="reason-box">Reason 40: You push me to grow</div>
+    <div class="reason-box">Reason 41: You care deeply</div>
+    <div class="reason-box">Reason 42: You stay consistent</div>
+    <div class="reason-box">Reason 43: You put in effort</div>
+    <div class="reason-box">Reason 44: You value our relationship</div>
+    <div class="reason-box">Reason 45: You communicate with me</div>
+    <div class="reason-box">Reason 46: You choose peace over pride</div>
+    <div class="reason-box">Reason 47: You stand by my side</div>
+    <div class="reason-box">Reason 48: You forgive</div>
+    <div class="reason-box">Reason 49: You’re my best friend</div>
+    <div class="reason-box">Reason 50: You make love feel safe</div>
+    <div class="reason-box">Reason 51: You give me strength</div>
+    <div class="reason-box">Reason 52: You make me feel understood</div>
+    <div class="reason-box">Reason 53: You support me during my lows</div>
+    <div class="reason-box">Reason 54: You appreciate me</div>
+    <div class="reason-box">Reason 55: You’re sincere with your love</div>
+    <div class="reason-box">Reason 56: You make me feel wanted</div>
+    <div class="reason-box">Reason 57: You’re emotionally present</div>
+    <div class="reason-box">Reason 58: You never make me feel alone</div>
+    <div class="reason-box">Reason 59: You’re my comfort person</div>
+    <div class="reason-box">Reason 60: You make sacrifices for us</div>
+    <div class="reason-box">Reason 61: You’re someone I can rely on</div>
+    <div class="reason-box">Reason 62: You make me feel confident</div>
+    <div class="reason-box">Reason 63: You respect me</div>
+    <div class="reason-box">Reason 64: You love me in your own way</div>
+    <div class="reason-box">Reason 65: You bring me peace</div>
+    <div class="reason-box">Reason 66: You make me happy</div>
+    <div class="reason-box">Reason 67: You make me feel valued</div>
+    <div class="reason-box">Reason 68: You stay real with me</div>
+    <div class="reason-box">Reason 69: You choose love every day</div>
+    <div class="reason-box">Reason 70: You accept my imperfections</div>
+    <div class="reason-box">Reason 71: You make me proud</div>
+    <div class="reason-box">Reason 72: You make life brighter</div>
+    <div class="reason-box">Reason 73: You understand my fears</div>
+    <div class="reason-box">Reason 74: You reassure me when I overthink</div>
+    <div class="reason-box">Reason 75: You make me feel more than enough</div>
+    <div class="reason-box">Reason 76: You support me emotionally</div>
+    <div class="reason-box">Reason 77: You bring warmth into my life</div>
+    <div class="reason-box">Reason 78: You’re my partner</div>
+    <div class="reason-box">Reason 79: You make love feel meaningful</div>
+    <div class="reason-box">Reason 80: You’re patient with my growth</div>
+    <div class="reason-box">Reason 81: You give me hope</div>
+    <div class="reason-box">Reason 82: You make me feel respected</div>
+    <div class="reason-box">Reason 83: You motivate me to keep going</div>
+    <div class="reason-box">Reason 84: You believe in us</div>
+    <div class="reason-box">Reason 85: You calm my mind</div>
+    <div class="reason-box">Reason 86: You choose communication</div>
+    <div class="reason-box">Reason 87: You’re my comfort in chaos</div>
+    <div class="reason-box">Reason 88: You make my heart feel full</div>
+    <div class="reason-box">Reason 89: You make me feel loved</div>
+    <div class="reason-box">Reason 90: You make love feel real</div>
+    <div class="reason-box">Reason 91: You stand with me</div>
+    <div class="reason-box">Reason 92: You understand my heart</div>
+    <div class="reason-box">Reason 93: You choose commitment</div>
+    <div class="reason-box">Reason 94: You’re my constant</div>
+    <div class="reason-box">Reason 95: You make me feel safe to love</div>
+    <div class="reason-box">Reason 96: You make my life better</div>
+    <div class="reason-box">Reason 97: You mean more to me than words</div>
+    <div class="reason-box">Reason 98: You mean the world to me</div>
+    <div class="reason-box">Reason 99: You're a real friend</div>
+    <div class="reason-box">Reason 100: You are you and that’s why I love you</div>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    <!-- Repeat up to 100 -->
+  </div>
+</section>
+
+<footer>
+  <p>Forever and Always, Yours 💕</p>
+</footer>
+
+<!-- Video carousel script -->
+<script>
+let currentVideo = 0;
+const videos = document.querySelectorAll('.carousel-inner iframe');
+
+function showVideo(index) {
+  videos.forEach(v => v.style.display = 'none'); // hide all
+  videos[index].style.display = 'block';        // show current
+}
+
+// Initial display
+showVideo(currentVideo);
+
+function nextVideo() {
+  currentVideo = (currentVideo + 1) % videos.length;
+  showVideo(currentVideo);
+}
+
+function prevVideo() {
+  currentVideo = (currentVideo - 1 + videos.length) % videos.length;
+  showVideo(currentVideo);
+}
+</script>
+
+</body>
+</html>
